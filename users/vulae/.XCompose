@@ -171,11 +171,12 @@
 <Multi_key> <m> <u> <t> <e>             : "🔇"
 <Multi_key> <i> <n> <f> <l> <a> <t> <e> : "🫪"
 <Multi_key> <t> <u> <r> <t> <l> <e>     : "🐢"
+<Multi_key> <p> <a> <r> <t> <y>         : "🥳"
 
-# https://www.kaomoji.co/pages/emoji
+# https://web.archive.org/web/20260405172703/https://www.kaomoji.co/pages/emoji
 <Multi_key> <F> <0> <0> <0> : "\"(* ^ ω ^)"
 <Multi_key> <F> <0> <0> <1> : "(´ ∀ *)"
-<Multi_key> <F> <0> <0> <2> : "٩(◕‿◕｡)۶"
+<Multi_key> <F> <0> <0> <2> : "٩(◕‿◕｡)۶" # This one is formatted correctly, just right-to-left writing makes it look weird here.
 <Multi_key> <F> <0> <0> <3> : "☆*:.｡.o(≧▽≦)o.｡.:*☆"
 <Multi_key> <F> <0> <0> <4> : "(o^▽^o)"
 <Multi_key> <F> <0> <0> <5> : "(⌒▽⌒)☆"
@@ -205,7 +206,7 @@
 <Multi_key> <F> <0> <2> <9> : "ヽ(o ＾ ▽ ＾ o)ノ"
 <Multi_key> <F> <0> <3> <0> : "☆ ～('▽^人)"
 <Multi_key> <F> <0> <3> <1> : "(*°▽°*)"
-<Multi_key> <F> <0> <3> <2> : "٩(｡•́‿•̀｡)۶"
+<Multi_key> <F> <0> <3> <2> : "٩(｡•́‿•̀｡)۶" # This one is formatted correctly, just right-to-left writing makes it look weird here.
 <Multi_key> <F> <0> <3> <3> : "(✧ω✧)"
 <Multi_key> <F> <0> <3> <4> : "ヽ(*⌒▽⌒*)ﾉ"
 <Multi_key> <F> <0> <3> <5> : "(´｡• ᵕ •｡)"

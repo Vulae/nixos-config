@@ -2,25 +2,25 @@
   description = "Vulae NixOS";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    blender = {
-      url = "github:edolstra/nix-warez/master?dir=blender";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     steam-presence = {
       url = "github:JustTemmie/steam-presence";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-missing = {
+      url = "github:Vulae/nix-missing";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -34,7 +34,7 @@
     self,
     nixpkgs,
     home-manager,
-    blender,
+    nix-missing,
     my-keyboard,
     ...
   }: {
@@ -50,7 +50,7 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               users.vulae = import ./users/vulae/home.nix;
-              extraSpecialArgs = { inherit inputs blender my-keyboard; };
+              extraSpecialArgs = { inherit inputs nix-missing my-keyboard; };
             };
           }
         ];

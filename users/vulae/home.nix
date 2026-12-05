@@ -3,12 +3,12 @@
   lib,
   config,
   pkgs,
-  blender,
+  nix-missing,
   my-keyboard,
   ...
 }:
 let
-  blender-pkg = blender.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  blender-pkg = nix-missing.packages.${pkgs.stdenv.hostPlatform.system}.blender-cuda;
   my-keyboard-pkg = my-keyboard.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
@@ -92,6 +92,7 @@ in
     ];
 
     pointerCursor = {
+      enable = true;
       gtk.enable = true;
       name = "Quintom_Ink";
       package = pkgs.quintom-cursor-theme;
@@ -195,6 +196,7 @@ in
       settings = {
         "browser.compactmode.show" = true;
         "browser.uidensity" = 1;
+        "browser.nova.enabled" = false; # Disable new firefox theme
 
         "general.autoScroll" = true;
         "clipboard.autocopy" = false;
@@ -542,7 +544,7 @@ in
       enableExtensionUpdateCheck = false;
       enableUpdateCheck = false;
       userSettings = {
-        "workbench.colorTheme" = "Dark Modern";
+        "workbench.colorTheme" = "Dark 2026";
         "window.titleBarStyle" = "custom";
         "terminal.integrated.defaultProfile.linux" = "zsh";
         "security.workspace.trust.enabled" = false;
@@ -558,13 +560,13 @@ in
             "comments" = "off";
             "strings" = "on";
         };
+        "chat.disableAIFeatures" = true;
         "rust-analyzer.cargo.sysroot" = "discover";
         "rust-analyzer.check.command" = "clippy";
         "rust-analyzer.checkOnSave" = true;
         "svelte.enable-ts-plugin" = true;
         "svelte.plugin.svelte.runesLegacyModeCodeLens.enable" = false;
         "editor.defaultFormatter" = "esbenp.prettier-vscode";
-        "prettier.configPath" = ".prettierrc";
         "tailwindCSS.includeLanguages" = {
           "sass" = "css";
         };
@@ -667,5 +669,5 @@ in
 
   systemd.user.startServices = "sd-switch";
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }

@@ -56,7 +56,7 @@
     modesetting.enable = true;
     powerManagement.enable = false;
     powerManagement.finegrained = false;
-    open = false;
+    open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
     # prime = {
@@ -67,6 +67,8 @@
     #   amdgpuBusId = "PCI:30@0:0:0";
     # };
   };
+
+
 
 
   hardware.openrazer.enable = true;
@@ -135,14 +137,20 @@
 
   nix = {
     settings = {
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command" "flakes" ];
       flake-registry = "";
       nix-path = config.nix.nixPath;
+      substituters = [
+        "https://cache.nixos-cuda.org"
+      ];
+      trusted-public-keys = [
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      ];
     };
     gc = {
       automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
+      dates = "monthly";
+      options = "--delete-older-than 30d";
     };
     extraOptions = ''
       keep-outputs = true
@@ -183,7 +191,7 @@
     # these should be self explanatory
     gnome-calculator gnome-calendar gnome-characters gnome-clocks gnome-contacts
     gnome-font-viewer # gnome-logs
-    gnome-maps gnome-music gnome-photos # gnome-screenshot gnome-system-monitor
+    gnome-maps gnome-music # gnome-photos # gnome-screenshot gnome-system-monitor
     gnome-weather gnome-disk-utility gnome-connections gnome-tour
 
     gnome-terminal
@@ -263,13 +271,6 @@
   };
 
   programs.gamemode.enable = true;
-
-  # programs.anime-game-launcher.enable = true;
-  # programs.anime-games-launcher.enable = false;
-  # programs.honkers-railway-launcher.enable = false;
-  # programs.honkers-launcher.enable = false;
-  # programs.wavey-launcher.enable = false;
-  # programs.sleepy-launcher.enable = true;
   
   # TEMP: Until I get https://github.com/ItsDeltin/Overwatch-Script-To-Workshop to work, this is the stupid workaround.
   # programs.nix-ld = {
@@ -294,6 +295,6 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
