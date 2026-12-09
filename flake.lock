@@ -250,11 +250,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786128276,
-        "narHash": "sha256-zerOvGSbC3E9yNRXq8qtYksIZFMDRNf6uvBWkDdaO+4=",
+        "lastModified": 1796768921,
+        "narHash": "sha256-fXAVjQWgQb5IVA1gz10I5iScNipvAgorVCG8yUH+6ik=",
         "owner": "JustTemmie",
         "repo": "steam-presence",
-        "rev": "079b70d01a0b3feab882fc5165269ae10beb23ac",
+        "rev": "700ad59c871b5db786b6bb8d7e8f1ab0a2e7da15",
         "type": "github"
       },
       "original": {

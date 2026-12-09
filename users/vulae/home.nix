@@ -544,7 +544,7 @@ in
       enableExtensionUpdateCheck = false;
       enableUpdateCheck = false;
       userSettings = {
-        "workbench.colorTheme" = "Dark 2026";
+        "workbench.colorTheme" = "Dark Modern";
         "window.titleBarStyle" = "custom";
         "terminal.integrated.defaultProfile.linux" = "zsh";
         "security.workspace.trust.enabled" = false;
