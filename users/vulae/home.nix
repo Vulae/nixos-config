@@ -358,6 +358,15 @@ in
           }];
           iconMapObj."32" = "https://reddit.com/favicon.ico";
         };
+        npm = {
+          definedAliases = [ "!npm" ];
+          urls = [{
+            template = "https://www.npmjs.com/search?q={searchTerms}";
+          }];
+          # npmjs.com doesn't have its logo in an actual way we can use it cleanly.
+          # so instead we just use it from this repo which is archived (but still seems to be the same logo)
+          iconMapObj."64" = "https://raw.githubusercontent.com/npm/logos/refs/heads/master/npm%20square/n-64.png";
+        };
         rust-docs = {
           definedAliases = [ "!rd" ];
           urls = [{
